@@ -65,7 +65,10 @@ server.log
 #   /download/  PDFs de treinamento/proposta e dados de ERBs do cliente;
 #   /db/        banco SQLite local;
 #   /prisma/    scaffold de banco (o app é 100% client-side, sem servidor);
-#   /.zscripts/ e /mini-services/  infraestrutura do ambiente de trabalho.
+#   /.zscripts/ e /mini-services/  infraestrutura do ambiente de trabalho;
+#   /tests/       scripts de infraestrutura local;
+#   /scripts/    geradores de proposta/fichas/guia do cliente — só os
+#                scripts de build e de asset do app são versionados.
 # ---------------------------------------------------------------------------
 /upload/*
 !/upload/aldak 1.jpg
@@ -75,6 +78,22 @@ server.log
 /.zscripts/
 /mini-services/
 /examples/
+/tests/
+
+/scripts/*
+!/scripts/gen-brand-assets.mjs
+!/scripts/gen-pwa-icons.mjs
+!/scripts/prepare-standalone.mjs
+!/scripts/run-with-log.mjs
+!/scripts/sharpen-brand-bg.mjs
 
 # Gerenciador de pacotes: usamos npm (package-lock.json).
 /bun.lock
+
+# Artefatos de agente/harness (saída de leitura de arquivos, etc.).
+/tool-results/
+/.opencode/
+
+# Bloco de regras gerado automaticamente pelo `next dev`.
+/AGENTS.md
+
