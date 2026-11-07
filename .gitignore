@@ -1,0 +1,80 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+local-*
+.claude
+.z-ai-config
+*.log
+dev.log
+dev.out.log
+test
+prompt
+
+server.log
+# Skills directory
+/skills/
+
+# ---------------------------------------------------------------------------
+# Material do cliente e material de terceiros — NUNCA versionar.
+#
+# O repositório é público: qualquer arquivo aqui vira acessível a qualquer
+# pessoa. São excluídos:
+#   /upload/    fotos de campo (rádios com serial/asset number), prints de
+#               medições de RF e o manual do fabricante (DAMM) — exceto a
+#               arte institucional da ALDAK, que é a fonte dos fundos;
+#   /download/  PDFs de treinamento/proposta e dados de ERBs do cliente;
+#   /db/        banco SQLite local;
+#   /prisma/    scaffold de banco (o app é 100% client-side, sem servidor);
+#   /.zscripts/ e /mini-services/  infraestrutura do ambiente de trabalho.
+# ---------------------------------------------------------------------------
+/upload/*
+!/upload/aldak 1.jpg
+/download/
+/db/
+/prisma/
+/.zscripts/
+/mini-services/
+/examples/
+
+# Gerenciador de pacotes: usamos npm (package-lock.json).
+/bun.lock
