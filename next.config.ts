@@ -7,10 +7,17 @@ import type { NextConfig } from "next";
 // eval — a CSP de produção permanece restritiva.
 const isDev = process.env.NODE_ENV !== "production";
 
+// Demo pública estática (GitHub Pages): NEXT_PUBLIC_DEMO_EXPORT=1 gera
+// export em out/ com basePath /drivetest. Sem a variável, segue standalone.
+const isDemoExport = process.env.NEXT_PUBLIC_DEMO_EXPORT === "1";
+
 const nextConfig: NextConfig = {
-  output: "standalone",
+  output: isDemoExport ? "export" : "standalone",
+  ...(isDemoExport
+    ? { basePath: "/drivetest", images: { unoptimized: true }, trailingSlash: true }
+    : {}),
   reactStrictMode: false,
-  async headers() {
+  ...(isDemoExport ? {} : { async headers() {
     return [
       {
         source: "/:path*",
@@ -44,7 +51,7 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
-  },
+  } }),
 };
 
 export default nextConfig;
