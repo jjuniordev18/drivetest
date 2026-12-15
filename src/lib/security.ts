@@ -27,8 +27,9 @@ interface LockState {
 }
 
 export const useLockStore = create<LockState>()((set) => ({
-  locked: true,
-  lockNow: () => set({ locked: true }),
+  // Demo pública estática (GitHub Pages) abre sem PIN; produção segue bloqueada.
+  locked: process.env.NEXT_PUBLIC_DEMO_EXPORT !== "1",
+  lockNow: () => { if (process.env.NEXT_PUBLIC_DEMO_EXPORT !== "1") set({ locked: true }); },
   unlock: () => set({ locked: false }),
 }));
 
